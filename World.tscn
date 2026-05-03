@@ -1,0 +1,273 @@
+[gd_scene format=3 uid="uid://crlwhebkrgh35"]
+
+[ext_resource type="Texture2D" uid="uid://b3oksku5inbrb" path="res://2k_sun.jpg" id="1_wygdx"]
+[ext_resource type="Texture2D" uid="uid://q6pq5phq1dk8" path="res://8k_stars_milky_way.jpg" id="2_bah7m"]
+[ext_resource type="Script" uid="uid://w18bfymjuc1m" path="res://orbit_1.gd" id="3_aj1ai"]
+[ext_resource type="Script" uid="uid://cs06qg85bx45w" path="res://dyson_sphere.gd" id="3_d7dfr"]
+[ext_resource type="Texture2D" uid="uid://ddu0fwktphym7" path="res://2k_mercury.jpg" id="3_fv4w7"]
+[ext_resource type="Script" uid="uid://7wdnqjmaqhwa" path="res://camera_3d.gd" id="3_rp4qs"]
+[ext_resource type="Texture2D" uid="uid://cks4u0ig63p6p" path="res://2k_venus_surface.jpg" id="4_fvag4"]
+[ext_resource type="Script" uid="uid://cwla0ss4pj6mk" path="res://mercury_1.gd" id="5_d7dfr"]
+[ext_resource type="Texture2D" uid="uid://dbavdxg44sggl" path="res://2k_earth_daymap.jpg" id="5_kva58"]
+[ext_resource type="Script" uid="uid://bf7nnkjsct4ch" path="res://orbit_2.gd" id="6_c2gv2"]
+[ext_resource type="Texture2D" uid="uid://b42v218nouhr6" path="res://2k_mars.jpg" id="6_f5c0m"]
+[ext_resource type="Texture2D" uid="uid://defhk7j5mfl8x" path="res://2k_jupiter.jpg" id="7_b2ar6"]
+[ext_resource type="Script" uid="uid://bd1x5e4kck4fm" path="res://venus_2.gd" id="8_rp4qs"]
+[ext_resource type="Script" uid="uid://bjxsc7n2qcn81" path="res://orbit_3.gd" id="9_rhl3w"]
+[ext_resource type="Script" uid="uid://c62vwb3x4rjmb" path="res://earth_3.gd" id="11_bun23"]
+[ext_resource type="Script" uid="uid://dd5mdbyoy46q0" path="res://orbit_4.gd" id="12_gtthi"]
+[ext_resource type="Script" uid="uid://or74cuslr6le" path="res://mars_4.gd" id="14_mnkyj"]
+[ext_resource type="Script" uid="uid://b8mkjio36jysc" path="res://orbit_5.gd" id="15_fif40"]
+[ext_resource type="Script" uid="uid://dusvn6i828ylw" path="res://jupiter_5.gd" id="17_6xgc5"]
+[ext_resource type="Script" uid="uid://4t3vqg8lg00" path="res://orbit_6.gd" id="18_0vv3x"]
+[ext_resource type="Script" uid="uid://icjqmgmculgn" path="res://saturn_6.gd" id="19_fsfaj"]
+[ext_resource type="Script" uid="uid://d06ex5a5ih1sa" path="res://orbit_7.gd" id="20_yktx5"]
+[ext_resource type="Texture2D" uid="uid://ba8h5cl25nnh8" path="res://2k_uranus.jpg" id="21_88f54"]
+[ext_resource type="Texture2D" uid="uid://ngsys3k4xsie" path="res://2k_saturn_ring_alpha.png" id="21_c2gv2"]
+[ext_resource type="Script" uid="uid://ddm5r2k6tff0g" path="res://uranus_7.gd" id="22_s3rcb"]
+[ext_resource type="Script" uid="uid://ddxudxms2yil6" path="res://orbit_8.gd" id="23_wf24g"]
+[ext_resource type="Texture2D" uid="uid://broxtv8hk1rav" path="res://2k_neptune.jpg" id="24_8ios8"]
+[ext_resource type="Script" uid="uid://c62hepywhxu84" path="res://neptune_8.gd" id="25_s1hef"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_cmany"]
+radius = 50.0
+height = 100.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c6gwx"]
+albedo_color = Color(0.8980392, 0.8235294, 0, 1)
+albedo_texture = ExtResource("1_wygdx")
+albedo_texture_force_srgb = true
+emission_enabled = true
+emission = Color(0.5525169, 0.50650835, 0.06251244, 1)
+emission_energy_multiplier = 2.11
+emission_texture = ExtResource("1_wygdx")
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ee7l0"]
+panorama = ExtResource("2_bah7m")
+energy_multiplier = 0.2
+
+[sub_resource type="Sky" id="Sky_gn8l5"]
+sky_material = SubResource("PanoramaSkyMaterial_ee7l0")
+
+[sub_resource type="Environment" id="Environment_2dftf"]
+background_mode = 2
+background_energy_multiplier = 2.81
+sky = SubResource("Sky_gn8l5")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.45
+glow_enabled = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_6w02q"]
+radius = 200.0
+height = 400.0
+
+[sub_resource type="Gradient" id="Gradient_1fphk"]
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_sjtuv"]
+frequency = 0.005
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cvq6i"]
+noise = SubResource("FastNoiseLite_sjtuv")
+color_ramp = SubResource("Gradient_1fphk")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6tx0c"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_texture = SubResource("NoiseTexture2D_cvq6i")
+
+[sub_resource type="SphereMesh" id="SphereMesh_0to5b"]
+radius = 4.0
+height = 8.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5j71u"]
+albedo_texture = ExtResource("3_fv4w7")
+
+[sub_resource type="SphereMesh" id="SphereMesh_jyqkj"]
+radius = 9.0
+height = 18.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ydbc3"]
+albedo_texture = ExtResource("4_fvag4")
+
+[sub_resource type="SphereMesh" id="SphereMesh_aj1ai"]
+radius = 10.0
+height = 20.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d7dfr"]
+albedo_texture = ExtResource("5_kva58")
+albedo_texture_force_srgb = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_c2gv2"]
+radius = 6.0
+height = 12.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rp4qs"]
+albedo_texture = ExtResource("6_f5c0m")
+
+[sub_resource type="SphereMesh" id="SphereMesh_rhl3w"]
+radius = 25.0
+height = 50.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bun23"]
+albedo_texture = ExtResource("7_b2ar6")
+
+[sub_resource type="SphereMesh" id="SphereMesh_gtthi"]
+radius = 20.0
+height = 40.0
+
+[sub_resource type="TorusMesh" id="TorusMesh_rhl3w"]
+inner_radius = 25.0
+outer_radius = 50.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rhl3w"]
+transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("21_c2gv2")
+
+[sub_resource type="SphereMesh" id="SphereMesh_msfih"]
+radius = 14.0
+height = 28.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gyibe"]
+albedo_texture = ExtResource("21_88f54")
+roughness = 0.3
+
+[sub_resource type="SphereMesh" id="SphereMesh_lksbi"]
+radius = 14.0
+height = 28.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f43k2"]
+albedo_texture = ExtResource("24_8ios8")
+roughness = 0.3
+
+[node name="Node3D" type="Node3D" unique_id=1590882832]
+
+[node name="Sun" type="MeshInstance3D" parent="." unique_id=640721785]
+transform = Transform3D(1, 0, 0, 0, 0.9121845, 0.40977976, 0, -0.40977976, 0.9121845, 0, 0, 0)
+mesh = SubResource("SphereMesh_cmany")
+surface_material_override/0 = SubResource("StandardMaterial3D_c6gwx")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=712032208]
+environment = SubResource("Environment_2dftf")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=738870639]
+transform = Transform3D(1, 0, 0, 0, 0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 300, 400)
+far = 20000.0
+script = ExtResource("3_rp4qs")
+
+[node name="DysonSphere" type="MeshInstance3D" parent="." unique_id=1225965490]
+transform = Transform3D(0.19960743, 0.9798759, -7.592714e-09, 0.02229914, -0.0045424774, 0.99974096, 0.9796221, -0.19955575, -0.022757143, 0, 0, 0)
+mesh = SubResource("SphereMesh_6w02q")
+surface_material_override/0 = SubResource("StandardMaterial3D_6tx0c")
+script = ExtResource("3_d7dfr")
+
+[node name="Orbit_1" type="Node3D" parent="." unique_id=1636251025]
+script = ExtResource("3_aj1ai")
+
+[node name="mercury_1" type="MeshInstance3D" parent="Orbit_1" unique_id=873587514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 280)
+mesh = SubResource("SphereMesh_0to5b")
+surface_material_override/0 = SubResource("StandardMaterial3D_5j71u")
+script = ExtResource("5_d7dfr")
+
+[node name="Orbit_2" type="Node3D" parent="." unique_id=290757632]
+script = ExtResource("6_c2gv2")
+
+[node name="venus_2" type="MeshInstance3D" parent="Orbit_2" unique_id=340081472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 380)
+mesh = SubResource("SphereMesh_jyqkj")
+surface_material_override/0 = SubResource("StandardMaterial3D_ydbc3")
+script = ExtResource("8_rp4qs")
+
+[node name="Orbit_3" type="Node3D" parent="." unique_id=1257243074]
+script = ExtResource("9_rhl3w")
+
+[node name="earth_3" type="MeshInstance3D" parent="Orbit_3" unique_id=1517467127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 500)
+mesh = SubResource("SphereMesh_aj1ai")
+surface_material_override/0 = SubResource("StandardMaterial3D_d7dfr")
+script = ExtResource("11_bun23")
+
+[node name="Orbit_4" type="Node3D" parent="." unique_id=1192234808]
+script = ExtResource("12_gtthi")
+
+[node name="mars_4" type="MeshInstance3D" parent="Orbit_4" unique_id=1702572872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 620)
+mesh = SubResource("SphereMesh_c2gv2")
+surface_material_override/0 = SubResource("StandardMaterial3D_rp4qs")
+script = ExtResource("14_mnkyj")
+
+[node name="Orbit_5" type="Node3D" parent="." unique_id=473030827]
+script = ExtResource("15_fif40")
+
+[node name="jupiter_5" type="MeshInstance3D" parent="Orbit_5" unique_id=1810599275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 850)
+mesh = SubResource("SphereMesh_rhl3w")
+surface_material_override/0 = SubResource("StandardMaterial3D_bun23")
+script = ExtResource("17_6xgc5")
+
+[node name="Orbit_6" type="Node3D" parent="." unique_id=608939271]
+script = ExtResource("18_0vv3x")
+
+[node name="saturn_6" type="MeshInstance3D" parent="Orbit_6" unique_id=1142498979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1100)
+mesh = SubResource("SphereMesh_gtthi")
+script = ExtResource("19_fsfaj")
+
+[node name="Rings" type="MeshInstance3D" parent="Orbit_6/saturn_6" unique_id=1247197127]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+mesh = SubResource("TorusMesh_rhl3w")
+surface_material_override/0 = SubResource("StandardMaterial3D_rhl3w")
+
+[node name="Orbit_7" type="Node3D" parent="." unique_id=4911534]
+script = ExtResource("20_yktx5")
+
+[node name="uranus_7" type="MeshInstance3D" parent="Orbit_7" unique_id=25755407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1350)
+mesh = SubResource("SphereMesh_msfih")
+surface_material_override/0 = SubResource("StandardMaterial3D_gyibe")
+script = ExtResource("22_s3rcb")
+
+[node name="Orbit_8" type="Node3D" parent="." unique_id=1158407841]
+script = ExtResource("23_wf24g")
+
+[node name="neptune_8" type="MeshInstance3D" parent="Orbit_8" unique_id=59589058]
+transform = Transform3D(0.9997104, 0, -0.024065768, 0, 1, 0, 0.024065768, 0, 0.9997104, 0, 0, 1550)
+mesh = SubResource("SphereMesh_lksbi")
+surface_material_override/0 = SubResource("StandardMaterial3D_f43k2")
+script = ExtResource("25_s1hef")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=191486417]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=142567160]
+offset_right = 1153.0
+offset_bottom = 40.0
+
+[node name="Label1" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=1124938719]
+layout_mode = 2
+text = "Energy: 0 "
+
+[node name="Label2" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=1290118161]
+layout_mode = 2
+text = "Клони: 0"
+
+[node name="Label3" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=1161867070]
+layout_mode = 2
+text = "Кисень: 0"
+
+[node name="Label4" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=1071315080]
+layout_mode = 2
+text = "Нафта: 0"
+
+[node name="Label5" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=809026307]
+layout_mode = 2
+text = "Сировина: 0"
+
+[node name="BuildMenu" type="Panel" parent="CanvasLayer" unique_id=1355254658]
+offset_left = 1.0
+offset_top = 46.0
+offset_right = 41.0
+offset_bottom = 86.0
